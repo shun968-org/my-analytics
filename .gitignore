@@ -1,0 +1,38 @@
+# dbt関連の生成ファイル・ディレクトリ
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+dbt_project/.user.yml
+
+# データベース接続情報（機密情報を含む可能性があるため）
+dbt_project/profiles.yml
+
+# パッケージロックファイル（オプション：チームで共有する場合は削除）
+dbt_project/package-lock.yml
+
+# dbt内部パッケージ（既にGit管理されている場合は除外不要）
+# dbt_project/dbt_internal_packages/
+
+# Python関連（もしPython環境がある場合）
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE関連
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS関連
+.DS_Store
+Thumbs.db
+
