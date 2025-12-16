@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+- name: raw_data # dbt内で使うソース名
+  schema: raw # Postgresの実際のスキーマ名
+  tables:
+  - name: orders # Postgresにあるテーブル名
+  - name: users

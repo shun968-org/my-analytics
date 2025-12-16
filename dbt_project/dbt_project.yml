@@ -1,0 +1,31 @@
+name: 'my_dbt_project'
+version: '1.0.0'
+config-version: 2
+
+# profiles.yml で定義した名前と一致させる必要があります
+profile: 'my_dbt_project'
+
+# モデル（SQL）やテストファイルがどこにあるかを指定
+model-paths: [ "models" ]
+analysis-paths: [ "analyses" ]
+test-paths: [ "tests" ]
+seed-paths: [ "seeds" ]
+macro-paths: [ "macros" ]
+snapshot-paths: [ "snapshots" ]
+
+clean-targets:
+- "target"
+- "dbt_packages"
+
+# モデル作成時のデフォルト設定
+models:
+  my_dbt_project:
+    # 統計データ算出が目的なので、基本は 'table'（物理テーブル）として作成
+    # これによりBIツールからの読み込みが高速化されます
+    +materialized: table
+
+    # 階層ごとに設定を変えることも可能です
+    staging:
+      +materialized: view # 元データに近い層はビューにする
+    marts:
+      +materialized: table # 最終的な統計データはテーブルにする
